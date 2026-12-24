@@ -4,7 +4,7 @@ import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
-import Achievements from "./components/Achievememts";
+import Achievements from "./components/Achievements";
 import Leadership from "./components/Leadership";
 import Footer from "./components/Footer";
 import InteractivePlayground from "./components/InteractivePlayground";

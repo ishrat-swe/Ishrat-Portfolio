@@ -1,8 +1,7 @@
 "use client";
 
 import SectionHeading from "./SectionHeading";
-import { useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowDownToLine, CircleDot, Magnet, MoveUpRight, Pause, Play, RotateCcw, Sparkles, Zap } from "lucide-react";
 
 const modes = [
@@ -14,6 +13,13 @@ const modes = [
 type Mode = (typeof modes)[number]["id"];
 type Particle = { x: number; y: number; vx: number; vy: number; radius: number; color: number };
 const PARTICLE_COUNT = 100;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
 
 export default function InteractivePlayground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -23,8 +29,13 @@ export default function InteractivePlayground() {
   const [mode, setMode] = useState<Mode>("attract");
   const [paused, setPaused] = useState<boolean | null>(null);
   const [resetKey, setResetKey] = useState(0);
-  const reducedMotion = useReducedMotion();
-  const isPaused = paused ?? Boolean(reducedMotion);
+  // The server snapshot (false) is also used while hydrating, so the markup matches.
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  );
+  const isPaused = paused ?? reducedMotion;
   const selectedMode = modes.find((item) => item.id === mode)!;
 
   useEffect(() => {
@@ -229,7 +240,7 @@ export default function InteractivePlayground() {
             <div className='p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-[color:var(--border)] flex flex-col'>
               <div className='flex items-center gap-2 mb-6'>
                 <span className='inline-flex rounded-lg inset-panel p-2 text-[color:var(--primary)]'><Sparkles size={18} /></span>
-                <span className='font-[var(--font-display)] text-lg'>Make a little magic.</span>
+                <span className='font-[family-name:var(--font-display)] text-base'>Make a little magic.</span>
               </div>
               <p className='text-xs uppercase tracking-widest text-[color:var(--muted)] mb-3'>Choose your force</p>
               <div className='grid grid-cols-3 lg:grid-cols-1 gap-2' role='group' aria-label='Particle force'>
@@ -275,8 +286,9 @@ export default function InteractivePlayground() {
                 onPointerDown={(event) => {
                   const bounds = event.currentTarget.getBoundingClientRect();
                   pointer.current = { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height, active: true };
-                  burst();
                 }}
+                // Click, not pointerdown: a finger that is only scrolling the page must not burst.
+                onClick={burst}
                 onPointerLeave={() => { pointer.current.active = false; }}
                 onPointerUp={(event) => { if (event.pointerType !== "mouse") pointer.current.active = false; }}
                 onPointerCancel={() => { pointer.current.active = false; }}

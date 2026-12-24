@@ -47,7 +47,6 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { margin: 0; color: var(--text); background: var(--bg); font-family: var(--font-body), sans-serif; font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-button, input, textarea { font: inherit; }
 a, button, input, textarea, summary { -webkit-tap-highlight-color: transparent; }
 a, button { transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s, transform .2s; }
 button, summary { cursor: pointer; }

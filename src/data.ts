@@ -12,7 +12,7 @@ export const personalInfo = {
   name: "MST. ISHRAT JAHAN RINTU",
   title: "Software Engineer",
   email: "ishratjahanrintu72@gmail.com",
-  github: "Ishrat2413",
+  github: "ishrat-swe",
   linkedin: "ishrat-jahan-rintu-",
   location: "Dhaka, Bangladesh",
   about:
@@ -31,7 +31,7 @@ export const projects: Project[] = [
       "Advanced order management with live status updates",
       "Payment integration and end-to-end tracking",
     ],
-    githubLink: "https://github.com/Ishrat2413/food-family-restaurant",
+    githubLink: "https://github.com/ishrat-swe/food-family-res",
     liveLink: "https://food-family-restaurant.vercel.app/",
   },
   {
@@ -52,7 +52,6 @@ export const projects: Project[] = [
       "User feedback and tracking system",
       "Secure booking and payment features",
     ],
-    githubLink: "https://github.com/Ishrat2413/Travel-Guide-System-ML-",
     liveLink: "https://explore-ease-travel.vercel.app/",
   },
   {
@@ -67,11 +66,10 @@ export const projects: Project[] = [
     description:
       "A React Router based library project where users can browse books, read details, and leave reviews.",
     technologies: ["React", "React Router", "CSS"],
-    githubLink: "https://github.com/yourusername/book-vibe",
     liveLink: "https://moonlit-llama-366fed.netlify.app/",
   },
   {
-    title: "Ratatery Real State",
+    title: "Ratatery Real Estate",
     description:
       "A React Router and Firebase project showcasing real estate properties with login and registration.",
     technologies: ["React", "Firebase", "React Router", "CSS"],
@@ -85,7 +83,7 @@ export const projects: Project[] = [
     githubLink: "https://github.com/ishrat-swe/Craftopia-MERN-Stack",
   },
   {
-    title: "Destination Dairy",
+    title: "Destination Diary",
     description:
       "A MERN stack application with authentication, itinerary flow, feedback, and ML-powered suggestions.",
     technologies: [
@@ -147,7 +145,7 @@ export const projects: Project[] = [
       "Centralized dashboard for business monitoring",
       "Structured product and customer workflow handling",
     ],
-    liveLink: "http://zilky-wipes.vercel.app/",
+    liveLink: "https://zilky-wipes.vercel.app/",
   },
   {
     title: "Prepcart",
@@ -159,7 +157,7 @@ export const projects: Project[] = [
       "Integrated intelligent recommendation flow",
       "Production-ready backend and frontend integration",
     ],
-    liveLink: "http://prepcart.ca/",
+    liveLink: "https://prepcart.ca/",
   },
   {
     title: "Renewably Energy",
@@ -177,7 +175,7 @@ export const projects: Project[] = [
       "Business workflow support for insurance-style use cases",
       "Full system expansion in progress",
     ],
-    liveLink: "http://renewably.energy/",
+    liveLink: "https://renewably.energy/",
   },
   {
     title: "Job Portal",
