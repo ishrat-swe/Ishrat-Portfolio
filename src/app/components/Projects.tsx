@@ -45,7 +45,6 @@ export default function Projects() {
           const index = orderedProjects.indexOf(project);
           const art = artwork[index % artwork.length];
           const Icon = index < 4 ? art.icon : category(project) === "AI & ML" ? BrainCircuit : category(project) === "Experiments" ? Code2 : Layers3;
-          const githubLink = project.githubLink?.includes("yourusername") ? undefined : project.githubLink;
           return (
             <article className='project-card' key={project.title}>
               <div className={`project-art art-${art.tone}`} aria-hidden='true'>
@@ -62,7 +61,7 @@ export default function Projects() {
                 {project.highlights && <details className='project-details'><summary>Behind the build <span aria-hidden='true'>+</span></summary><ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul></details>}
                 <div className='project-links'>
                   {project.liveLink && <a href={project.liveLink} target='_blank' rel='noopener noreferrer'>View project <ArrowUpRight size={14} /></a>}
-                  {githubLink && <a href={githubLink} target='_blank' rel='noopener noreferrer'><Github size={14} /> Source code</a>}
+                  {project.githubLink && <a href={project.githubLink} target='_blank' rel='noopener noreferrer'><Github size={14} /> Source code</a>}
                 </div>
               </div>
             </article>

@@ -44,9 +44,9 @@ const Contact = () => {
         body: JSON.stringify(formData),
       });
 
-      const result = await response.json();
-
       if (!response.ok) {
+        // A proxy or platform error page is not JSON, so don't assume it is.
+        const result = await response.json().catch(() => null);
         throw new Error(result?.error || "Failed to send message.");
       }
 

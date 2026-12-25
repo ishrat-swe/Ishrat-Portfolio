@@ -1,0 +1,34 @@
+{
+ "schema": 3,
+ "project": "Ishrat-Portfolio",
+ "purpose": "Cache index for this project only. Source paths are relative to the project root and may not leave it.",
+ "ref": "HEAD",
+ "generated": "2026-12-25",
+ "topics": [
+  {
+   "file": "AI-CONTEXT/00-overview.md",
+   "summary": "What the project is, its stack, layout, commands and rules.",
+   "sources": [
+    "package.json",
+    "src/app/page.tsx",
+    "src/app/layout.tsx",
+    "src/app/api/contact/route.ts",
+    "src/app/globals.css",
+    "src/app/components/Navigation.tsx",
+    "src/data.ts"
+   ],
+   "context_sha256": "2a8cb57b8ee2c1b51ab25f8d2a350f8a29cd930ec02919922ecf6e3d3347d699",
+   "source_sha256": {
+    "package.json": "2f60ea57352b6c79036a7a19f536ee1b043a4ce902d4d5c06403a1cc9d82fbe5",
+    "src/app/page.tsx": "1c619a0863a8d86df201e08313d144ac4d9f0a7f3239aebfc36e3882e8caa86b",
+    "src/app/layout.tsx": "546e64ac94fe1bc4b586c3d614f9e40337f6142ef9aee0f3271b3bf3c95652a3",
+    "src/app/api/contact/route.ts": "8bbb8b07232b97439116f6f5af9cd0455246ad50b09f27f558edfbd4062171e7",
+    "src/app/globals.css": "fa267c154cd85bebd54e180223271a13f0f432151a4931d8b37d5c1f028c58fb",
+    "src/app/components/Navigation.tsx": "3d518588f3a74c582666e688ddf7085f8210eeba1b33263c7871636f113f8802",
+    "src/data.ts": "14087bceee5034e684d87b67b0d600af7315ddaaba9f3a4f605bc102249eff97"
+   },
+   "verified_sha": "60be765ae03a4a2cbe67cbd9539b0bf6fad8c198",
+   "verified_date": "2026-12-25"
+  }
+ ]
+}

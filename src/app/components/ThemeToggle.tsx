@@ -58,8 +58,7 @@ const ThemeToggle = () => {
       onClick={toggleTheme}
       whileTap={{ scale: 0.92 }}
       className='inset-panel p-2 rounded-full hover:border-[color:var(--primary)]'
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      aria-pressed={isDark}>
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
       {isDark ? <SunMedium size={18} /> : <MoonStar size={18} />}
     </motion.button>
   );

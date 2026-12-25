@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
@@ -14,6 +15,9 @@ const items = [
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("");
+  const pathname = usePathname();
+  // The sections only exist on the home page, so elsewhere the links must lead back to it.
+  const base = pathname === "/" ? "" : "/";
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
@@ -45,7 +49,7 @@ export default function Navigation() {
       window.removeEventListener("resize", scheduleUpdate);
       resizeObserver.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,18 +66,18 @@ export default function Navigation() {
   return (
     <header className='site-header'>
       <nav className='nav-inner' aria-label='Main navigation'>
-        <a href='#home' className='brand' onClick={() => setIsOpen(false)} aria-label='Ishrat Rintu, home'><span className='brand-mark'>ir<span>.</span></span><span>Ishrat Rintu<span className='brand-subtitle'>Software Engineer</span></span></a>
+        <a href={`${base}#home`} className='brand' onClick={() => setIsOpen(false)} aria-label='Ishrat Rintu, home'><span className='brand-mark'>ir<span>.</span></span><span>Ishrat Rintu<span className='brand-subtitle'>Software Engineer</span></span></a>
         <div className='desktop-links'>
-          {items.map((item) => <a key={item.href} href={item.href} className={active === item.href ? "nav-active" : ""} aria-current={active === item.href ? "location" : undefined}>{item.name}</a>)}
+          {items.map((item) => <a key={item.href} href={`${base}${item.href}`} className={active === item.href ? "nav-active" : ""} aria-current={active === item.href ? "location" : undefined}>{item.name}</a>)}
         </div>
         <div className='nav-actions'>
           <ThemeToggle />
-          <a href='#contact' className={`nav-contact${active === "#contact" ? " nav-active" : ""}`} aria-current={active === "#contact" ? "location" : undefined}>Let’s talk <ArrowUpRight size={15} /></a>
+          <a href={`${base}#contact`} className={`nav-contact${active === "#contact" ? " nav-active" : ""}`} aria-current={active === "#contact" ? "location" : undefined}>Let’s talk <ArrowUpRight size={15} /></a>
           <button id='menu-toggle' type='button' className='menu-toggle' aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} aria-controls='mobile-navigation' onClick={() => setIsOpen(!isOpen)}>{isOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
       {isOpen && <div id='mobile-navigation' className='mobile-links'>
-        {[...items, { name: "Education", href: "#education" }, { name: "Recognition", href: "#achievements" }, { name: "Leadership", href: "#leadership" }, { name: "Contact", href: "#contact" }].map((item) => <a key={item.href} href={item.href} className={active === item.href ? "nav-active" : ""} aria-current={active === item.href ? "location" : undefined} onClick={() => setIsOpen(false)}>{item.name}<ArrowUpRight size={15} /></a>)}
+        {[...items, { name: "Education", href: "#education" }, { name: "Recognition", href: "#achievements" }, { name: "Leadership", href: "#leadership" }, { name: "Contact", href: "#contact" }].map((item) => <a key={item.href} href={`${base}${item.href}`} className={active === item.href ? "nav-active" : ""} aria-current={active === item.href ? "location" : undefined} onClick={() => setIsOpen(false)}>{item.name}<ArrowUpRight size={15} /></a>)}
       </div>}
     </header>
   );

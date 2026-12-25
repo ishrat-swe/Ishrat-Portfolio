@@ -25,7 +25,7 @@ export default function Hero() {
       <div className='hero-visual'>
         <div className='portrait-decoration' aria-hidden='true'><span /><span /><span /></div>
         <div className='portrait-frame'>
-          <Image src={rintu} alt='Ishrat Jahan Rintu' fill priority sizes='(max-width: 767px) 85vw, 420px' className='portrait-image' />
+          <Image src={rintu} alt='Ishrat Jahan Rintu' fill loading='eager' fetchPriority='high' sizes='(max-width: 767px) 85vw, 420px' className='portrait-image' />
           <div className='portrait-caption'><span>ISHRAT JAHAN RINTU</span><span>{personalInfo.title}</span></div>
         </div>
       </div>
